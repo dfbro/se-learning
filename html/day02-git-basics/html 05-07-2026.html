@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git basics.</title>
+</head>
+
+<body>
+    <header>
+        <h1>Git Basics</h1>
+        <p>A place to help you learn git basics seamlessly.</p>
+        <nav>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#usage">Usage</a></li>
+                <li><a href="#example">Example</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="introduction">
+            <h2>Git Introduction</h2>
+            <p>Git is a free and well-known software to manage changes of projects. We call it Version Control System
+                (VCS).</p>
+        </section>
+        <section id="usage">
+            <h2>Git Basic Usage</h2>
+            <article>
+                <h3>git clone</h3>
+                <p>It downloads the repository from the defined source to local storage.</p>
+                <pre><code>git clone https://github.com/dfbro/myrepo</code></pre>
+            </article>
+            <article>
+                <h3>git fetch</h3>
+                <p>This downloads the change from the remote (we usually call it origin) and save it locally in the tracked repo, e.g origin/master.</p>
+                <pre><code>git fetch origin</code></pre>
+            </article>
+            <article>
+                <h3>git pull</h3>
+                <p>This makes git fetch and merge the changes from remote to the repository locally.</p>
+                <pre><code>git pull origin master</code></pre>
+            </article>
+        </section>
+        <section id="example">
+            <h2>Git Examples</h2>
+            <article>
+                <h3>Make git show the changes</h3>
+                <pre><code>git diff</code></pre>
+                <p>This will show the modified lines inside the repo physically and not yet staged.</p>
+            </article>
+            <article>
+                <h3>Pushing my changes</h3>
+                <pre><code>git push -u origin master</code></pre>
+                <p>This will upload the change from local repository to the remote (origin/master)</p>
+            </article>
+        </section>
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <details>
+                <summary>How do I show all branch?</summary>
+                <p>You can run
+                <pre><code>git branch -a</code></pre>
+                </p>
+            </details>
+            <details>
+                <summary>How do I initialise a git repo?</summary>
+                <p>You can run
+                <pre><code>git init</code></pre>
+                </p>
+            </details>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Git Basics. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systemd Machine</title>
+</head>
+<body>
+    <header>
+        <h1>Learn Systemd Machine</h1>
+        <p>Documentation for Systemd Machine</p>
+        <nav>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#commands">Common Commands</a></li>
+                <li><a href="#creating-your-first-machine">Creating Your First Machine</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>Systemd Machine is a tool that allows you to manage and control system services and processes on Linux-based operating systems. It provides a unified interface for starting, stopping, and monitoring services, as well as managing dependencies and configurations. With Systemd Machine, you can easily automate tasks, improve system performance, and ensure the reliability of your applications. Whether you're a system administrator or a developer, learning how to use Systemd Machine can greatly enhance your ability to manage Linux systems effectively.</p>
+        </section>
+        <section id="installation">
+            <h2>Installation</h2>
+            <p>To install Systemd Machine, you can use the package manager of your Linux distribution. For example, on Ubuntu or Debian-based systems, you can use the following command:</p>
+            <pre><code>sudo apt install systemd-machine</code></pre>
+        </section>
+        <section id="commands">
+            <h2>Common Commands</h2>
+            <article>
+                <h3>machinectl list</h3>
+                <p>This command lists running containers in the host.</p>
+                <pre><code>machinectl list</code></pre>
+            </article>
+            <article>
+                <h3>machinectl start</h3>
+                <p>This will start the installed machine in the host.</p>
+                <pre><code>machinectl start ubuntu</code></pre>
+            </article>
+            <article>
+                <h3>machinectl shell</h3>
+                <p>This will allow you to get into the machine's shell.</p>
+                <pre><code>machinectl shell root@ubuntu</code></pre>
+            </article>
+        </section>
+        <section id="creating-your-first-machine">
+            <h2>Creating Your First Machine</h2>
+            <article>
+                <h3>Prepare rootfs</h3>
+                <p>You must prepare the root filesystem for the new machine. For example, you can use the debootstrap command to create a minimal Ubuntu system:</p>
+                <pre><code>sudo debootstrap --arch=amd64 noble /var/lib/machines/ubuntu http://archive.ubuntu.com/ubuntu/</code></pre>
+            </article>
+            <article>
+                <h3>Install systemd, dbus and change root password</h3>
+                <p>After preparing the root filesystem, you need to install systemd and set a password for the root user:</p>
+                <pre><code>sudo chroot /var/lib/machines/ubuntu</code></pre>
+                <pre><code>sudo apt update</code></pre>
+                <pre><code>sudo apt install systemd dbus</code></pre>
+                <pre><code>sudo passwd root</code></pre>
+            </article>
+            <article>
+                <h3>Fix internet access</h3>
+                <p>Create and edit ubuntu.nspawn (according to the machine name) in /etc/systemd/nspawn/:</p>
+                <pre><code>sudo mkdir -p /etc/systemd/nspawn && echo -e "[Network]\nVirtualEthernet=no\nPrivate=no" | sudo tee /etc/systemd/nspawn/ubuntu.nspawn</code></pre>
+            </article>
+            <article>
+                <h3>Boot the machine</h3>
+                <p>To boot the machine, use the following command:</p>
+                <pre><code>machinectl start ubuntu</code></pre>
+            </article>
+            <article>
+                <h3>Access the shell</h3>
+                <p>To access the machine, use the following command:</p>
+                <pre><code>machinectl shell root@ubuntu</code></pre>
+            </article>
+        </section>
+        <section id="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>How to list available machine if there's no running machine?</summary>
+                <p>To list the available machine (they're called images), you can execute the following code:</p>
+                <pre><code>machinectl list-images</code></pre>
+            </details>
+            <details>
+                <summary>How to stop a running machine?</summary>
+                <p>To stop a running machine, use the following command:</p>
+                <pre><code>machinectl poweroff ubuntu</code></pre>
+            </details>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Systemd Machine Documentation. All rights reserved.</p>
+    </footer>
+</body>
+</html>
